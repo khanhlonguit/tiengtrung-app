@@ -581,7 +581,7 @@ export default function GameClient({ lessons }: { lessons: LessonItem[] }) {
                   key={`${snap.targetUid}-${idx}`}
                   type="button"
                   className={`${styles.optionBtn} ${wrongIdx === idx ? styles.optionWrong : ''}`}
-                  onClick={() => handleChoice(idx)}
+                  onClick={e => { e.currentTarget.blur(); handleChoice(idx); }}
                   disabled={snap.paused}
                 >
                   <span className={styles.optionKey}>{idx + 1}</span>
