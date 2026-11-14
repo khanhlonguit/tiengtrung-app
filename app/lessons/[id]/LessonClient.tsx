@@ -4,6 +4,7 @@ import { Fragment, useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './lesson.module.css';
+import SelectionSpeaker from './SelectionSpeaker';
 import { speak, initVoices } from '@/lib/useTTS';
 import { pinyin as pinyinConvert } from 'pinyin-pro';
 import { useTheme } from '@/app/ThemeProvider';
@@ -519,6 +520,7 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                       </button>
                     </div>
                   </div>
+                  <SelectionSpeaker>
                   {Object.entries(groupedDialogues).map(([num, lines]) => {
                     const uniqueSpeakers = Array.from(new Set(lines.map((l: any) => l.speaker)));
                     // Nhóm chỉ có một người nói (đoạn kể chuyện) -> hiển thị như đoạn văn
@@ -534,7 +536,11 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                                   <span
                                     key={line.id}
                                     className={styles.passageSentence}
-                                    onClick={() => speak(line.text_zh)}
+                                    onClick={() => {
+                                      // Đang bôi đen để nghe từ → không đọc cả câu
+                                      if (!window.getSelection()?.isCollapsed) return;
+                                      speak(line.text_zh);
+                                    }}
                                     title="Bấm để nghe câu này"
                                   >{line.text_zh}</span>
                                 ))}
@@ -584,6 +590,7 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                       </div>
                     );
                   })}
+                  </SelectionSpeaker>
                 </section>
               )}
 

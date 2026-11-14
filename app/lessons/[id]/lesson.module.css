@@ -1075,6 +1075,42 @@
   background: var(--accent-soft);
 }
 
+/* Nút 🔊 nổi khi bôi đen chữ (SelectionSpeaker) */
+.selSpeakBtn {
+  position: fixed;
+  z-index: 1000;
+  transform: translate(-50%, calc(-100% - 8px));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  animation: selSpeakIn 0.15s ease-out;
+}
+
+.selSpeakBtnBelow {
+  transform: translate(-50%, 28px);
+}
+
+@media (hover: hover) {
+  .selSpeakBtn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+}
+
+@keyframes selSpeakIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .passagePinyin,
 .passageVn,
 .passageEn {
