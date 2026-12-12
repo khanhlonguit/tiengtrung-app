@@ -66,6 +66,7 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
   const [showExerciseAnswers, setShowExerciseAnswers] = useState<Record<number, boolean>>({});
   const [exerciseGraded, setExerciseGraded] = useState<Record<number, boolean>>({});
   const [showPinyin, setShowPinyin] = useState(true);
+  const [showVocabPinyin, setShowVocabPinyin] = useState(true);
   const [showVn, setShowVn] = useState(true);
   const [showEn, setShowEn] = useState(true);
   const { theme, toggleTheme } = useTheme();
@@ -359,6 +360,18 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                     <h2>Từ Vựng</h2>
                     <span className={styles.badge}>{data.vocabulary.length} từ</span>
                   </div>
+                  <div className={styles.dialogueStickyBar}>
+                    <div className={styles.toggleGroup}>
+                      <button
+                        className={`${styles.toggleBtn} ${showVocabPinyin ? styles.toggleBtnOn : ''}`}
+                        onClick={() => setShowVocabPinyin(p => !p)}
+                        aria-pressed={showVocabPinyin}
+                      >
+                        <span className={styles.toggleDot}/>
+                        Pinyin
+                      </button>
+                    </div>
+                  </div>
                   <div className={styles.vocabList}>
                     {/* Header row */}
                     <div className={styles.vocabListHeader}>
@@ -389,7 +402,7 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                               🔊
                             </button>
                           </span>
-                          <span className={styles.colPinyin}>{v.pinyin}</span>
+                          <span className={styles.colPinyin}>{showVocabPinyin && v.pinyin}</span>
                           <span className={styles.colHv}>{v.meaning_hv}</span>
                           <span className={styles.colType}>
                             {v.word_type && <span className={styles.vocabType}>{v.word_type}</span>}
@@ -417,7 +430,7 @@ export default function LessonClient({ allLessons }: { allLessons: LessonItem[] 
                                 aria-label="Phát âm câu ví dụ"
                               >🔊</button>
                             </div>
-                            <p className={styles.exPinyin}>{v.example_pinyin}</p>
+                            {showVocabPinyin && <p className={styles.exPinyin}>{v.example_pinyin}</p>}
                             <p className={styles.exVn}>{v.example_vn}</p>
                             {v.example_en && <p className={styles.exEn}>{v.example_en}</p>}
                           </div>
